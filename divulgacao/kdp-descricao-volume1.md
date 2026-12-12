@@ -26,4 +26,4 @@ Plano de royalties de 35%, todos os territórios, sem KDP Select. Preço base na
 
 ISBN gratuito da KDP: 9798151607902. Papel creme, 5,5 x 8,5 pol., sem sangria, capa fosca, 304 páginas. Custo de impressão: US$ 4,65 por livro na Amazon.com. A pré-visualização da KDP não apontou problemas e foi aprovada.
 
-Preço escolhido por ele: US$ 9,99 na Amazon.com (royalty de 60%, cerca de US$ 1,35 por livro). Conversões da KDP: CA$ 14,37 (royalty CA$ 2,50); € 9,26 antes do IVA, cerca de € 9,91 com IVA na Alemanha (royalty € 0,23); £ 7,78 (mínimo do Reino Unido, royalty £ 0,00); ¥ 1.612; AU$ 15,31; PLN 41,38; SEK 104,38. O mínimo aceito era US$ 9,30. O impresso não é vendido na Amazon.com.br pela KDP.
+Preço escolhido por ele: US$ 9,99 na Amazon.com (royalty de 60%, cerca de US$ 1,35 por livro). Conversões da KDP: CA$ 14,37 (royalty CA$ 2,50); € 9,26 antes do IVA, cerca de € 9,91 com IVA na Alemanha (royalty € 0,23); £ 7,99 no Reino Unido, escolhido por ele (royalty de 60%, cerca de £ 0,90); ¥ 1.612; AU$ 15,31; PLN 41,38; SEK 104,38. O mínimo aceito era US$ 9,30. O impresso não é vendido na Amazon.com.br pela KDP.
