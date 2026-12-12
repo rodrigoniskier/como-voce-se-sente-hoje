@@ -21,3 +21,9 @@ Para ler sozinho, em família ou em pequenos grupos. Este é o volume 1 de 3. Me
 ## Preços salvos no rascunho do eBook (12/12/2026)
 
 Plano de royalties de 35%, todos os territórios, sem KDP Select. Preço base na Amazon.com.br: R$ 1,99 (royalty de cerca de R$ 0,70 por venda). Conversões que a KDP sugeriu: US$ 0,99; ₹ 49; £ 0,77; € 0,89 (DE, FR, ES, IT, NL); ¥ 99; CA$ 0,99; MX$ 11,99; AU$ 0,99. O plano de 70% exige preço maior e fica como opção dele.
+
+## Impresso (12/12/2026)
+
+ISBN gratuito da KDP: 9798151607902. Papel creme, 5,5 x 8,5 pol., sem sangria, capa fosca, 304 páginas. Custo de impressão: US$ 4,65 por livro na Amazon.com. A pré-visualização da KDP não apontou problemas e foi aprovada.
+
+Preço mínimo salvo no rascunho: US$ 9,30 na Amazon.com (royalty de US$ 0,00 nesse preço). Conversões da KDP: CA$ 13,38; £ 7,78; € 8,80 (BE, DE, ES, FR, IE, IT, NL); ¥ 1.501; AU$ 15,18; PLN 40,00; SEK 98,21. A partir de US$ 9,99 o royalty sobe para 60% (cerca de US$ 1,34 por livro). O impresso não é vendido na Amazon.com.br pela KDP.
