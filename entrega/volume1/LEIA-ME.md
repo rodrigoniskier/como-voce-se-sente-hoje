@@ -10,12 +10,9 @@ introdução com o texto dele e os links das redes @eumesintohoje, biografia da 
 | `ebook.epub` | Miolo do eBook Kindle |
 | `capa-ebook.jpg` | Capa do eBook (1600 x 2560) |
 
-## Falta só o ISBN do impresso
+## ISBN do impresso
 
-A KDP dá um ISBN gratuito quando o livro impresso é cadastrado na conta do autor. Depois:
-1. colocar o número em `livro/pt/livro.yml` (campo `isbn_impresso`);
-2. rodar `python3 scripts/construir.py --volume 1 --nome volume1-final` e copiar o PDF para cá.
-Sem o ISBN, a página de direitos simplesmente não mostra a linha do ISBN. O eBook não precisa de ISBN.
+ISBN gratuito da KDP: 9798151607902 (selo "Independently published"). Já está na página de direitos do miolo impresso. O eBook não leva esse ISBN.
 
 ## Na KDP
 

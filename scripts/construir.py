@@ -327,7 +327,10 @@ def main():
     for k, v in longos.items():
         print(f"AVISO: o dia {k} ocupa {v} páginas (o limite é 2)")
     if not a.sem_ebook:
-        gerar_epub(doc, meta, SAIDA / "ebook" / f"{nome}.epub", html_tmp)
+        # O ISBN do impresso não vale para o eBook: tira a linha antes de gerar o EPUB.
+        doc_ebook = re.sub(r"<br>ISBN [^<]*", "", doc)
+        html_tmp.write_text(doc_ebook, encoding="utf-8")
+        gerar_epub(doc_ebook, meta, SAIDA / "ebook" / f"{nome}.epub", html_tmp)
         print(f"EPUB: saida/ebook/{nome}.epub")
 
 
