@@ -198,6 +198,8 @@ def html_livro(lingua: str, caps: list[str], amostra: int | None, volume: int | 
     dedicatoria = opcional("00-dedicatoria.md")
     introducao = opcional("00-introducao.md")
     v = meta["versao_biblica"]
+    isbn = str(meta.get("isbn_impresso") or "")
+    isbn_linha = "" if not isbn or isbn.startswith("[") else f"<br>ISBN {html.escape(isbn)}"
     t = html.escape(meta["titulo"])
     pre = f"""
 <section class="falsa-folha-de-rosto"><p>{t}</p></section>
@@ -215,7 +217,7 @@ def html_livro(lingua: str, caps: list[str], amostra: int | None, volume: int | 
   <p>{html.escape(v['credito'])}</p>
   <p>Este livro não substitui acompanhamento médico ou psicológico.</p>
   {f'<p>{html.escape(meta["nota_ia"])}</p>' if meta.get("nota_ia") else ''}
-  <p>{html.escape(meta['edicao'])}, {html.escape(str(meta['ano']))}<br>ISBN {html.escape(meta['isbn_impresso'])}</p>
+  <p>{html.escape(meta['edicao'])}, {html.escape(str(meta['ano']))}{isbn_linha}</p>
 </section>
 {f'<section class="dedicatoria">{dedicatoria}</section>' if dedicatoria else ''}
 {f'<section class="introducao"><h2>Antes de começar</h2>{capitular(introducao)}</section>' if introducao else ''}
