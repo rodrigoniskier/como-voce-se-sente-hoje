@@ -191,6 +191,12 @@ def html_livro(lingua: str, caps: list[str], amostra: int | None, volume: int | 
         corpo.append(h)
         itens += s
     como_usar = md_para_html((base / "00-como-usar.md").read_text(encoding="utf-8"))
+    def opcional(nome):
+        arq = base / nome
+        txt = arq.read_text(encoding="utf-8").strip() if arq.exists() else ""
+        return md_para_html(txt) if txt else ""
+    dedicatoria = opcional("00-dedicatoria.md")
+    introducao = opcional("00-introducao.md")
     v = meta["versao_biblica"]
     t = html.escape(meta["titulo"])
     pre = f"""
@@ -208,8 +214,11 @@ def html_livro(lingua: str, caps: list[str], amostra: int | None, volume: int | 
   Nenhuma parte deste livro pode ser reproduzida sem autorização do autor, exceto em citações breves.</p>
   <p>{html.escape(v['credito'])}</p>
   <p>Este livro não substitui acompanhamento médico ou psicológico.</p>
+  {f'<p>{html.escape(meta["nota_ia"])}</p>' if meta.get("nota_ia") else ''}
   <p>{html.escape(meta['edicao'])}, {html.escape(str(meta['ano']))}<br>ISBN {html.escape(meta['isbn_impresso'])}</p>
 </section>
+{f'<section class="dedicatoria">{dedicatoria}</section>' if dedicatoria else ''}
+{f'<section class="introducao"><h2>Antes de começar</h2>{capitular(introducao)}</section>' if introducao else ''}
 <section class="como-usar"><h2>Como usar este livro</h2>{como_usar}</section>
 {html_sumario(itens)}"""
     doc = f"""<!DOCTYPE html>

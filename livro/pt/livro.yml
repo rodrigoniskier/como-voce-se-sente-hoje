@@ -7,6 +7,7 @@ edicao: "1ª edição"
 ano: "[ano da publicação]"
 isbn_impresso: "[ISBN do impresso, fornecido pela KDP]"
 isbn_ebook: "[se houver]"
+nota_ia: "Este livro foi escrito com o auxílio de ferramentas de inteligência artificial, com revisão e responsabilidade do autor."   # a confirmar pelo autor
 versao_biblica:
   sigla: ARA
   nome: "Almeida Revista e Atualizada, 2ª edição"

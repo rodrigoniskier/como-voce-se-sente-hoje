@@ -16,3 +16,7 @@ aside.cuidado { border: 1px solid #ccc; padding: .6em .9em; margin: 1em 0; font-
 .aprofundar { border-top: 1px solid #ccc; margin-top: 1.5em; font-size: .94em; }
 .linhas { display: none; }
 .anotacoes { display: none; }
+
+/* abertura */
+.dedicatoria p { text-align: center; font-style: italic; margin: 3em 0; }
+.introducao p:last-child { text-align: right; font-style: italic; text-indent: 0; }

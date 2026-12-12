@@ -1,0 +1,14 @@
+# Abertura do volume 1: para o autor confirmar
+
+A abertura (páginas 1 a 13 do PDF) tem, nesta ordem: falsa folha de rosto, folha de rosto, página de direitos, dedicatória, introdução "Antes de começar", "Como usar este livro" (sozinho e em pequeno grupo) e sumário.
+
+Itens que dependem de você:
+
+1. **Nome do autor.** Usei "Rodrigo Niskier" na capa, na folha de rosto e na assinatura da introdução. Se preferir "Prof. Rodrigo Niskier", é só trocar em `livro/pt/livro.yml` (campo autor) e na introdução.
+2. **Dedicatória.** Está com um texto entre colchetes em `livro/pt/00-dedicatoria.md`. Escreva a sua ou apague o texto para não ter dedicatória.
+3. **Introdução.** Escrevi na sua voz, em primeira pessoa, em `livro/pt/00-introducao.md`. Revise tudo, principalmente a frase sobre fazer a pergunta "há anos, na sala de aula e nas conversas com irmãos".
+4. **Biografia da contracapa.** "Prof. Rodrigo Niskier é professor e produz conteúdo didático de Teologia, Saúde e Tecnologia." Ajuste em `scripts/capa.py` (variável BIO).
+5. **Aviso de inteligência artificial** na página de direitos: "Este livro foi escrito com o auxílio de ferramentas de inteligência artificial, com revisão e responsabilidade do autor." Fica em `livro/pt/livro.yml` (campo nota_ia); apague o campo se não quiser o aviso no livro (a declaração na KDP é separada).
+6. **Crédito da ARA.** A página de direitos usa o crédito da SBB e diz "Texto utilizado com autorização". Confirme com a SBB o texto exato que ela pede e se o uso (214 versículos no volume 1) precisa de pedido formal. Se não houver autorização por escrito, troque essa frase.
+7. **Ano, edição e ISBN.** Estão entre colchetes em `livro/pt/livro.yml`. A KDP fornece um ISBN gratuito para o impresso.
+8. **Papel.** A capa foi calculada para papel creme. Em papel branco a lombada fica mais fina e a capa precisa ser gerada de novo.

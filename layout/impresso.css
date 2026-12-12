@@ -63,7 +63,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------------------------------------------------------------- páginas iniciais */
 
-.falsa-folha-de-rosto, .folha-de-rosto, .creditos, .como-usar, .sumario { page: preliminar; break-before: page; }
+.falsa-folha-de-rosto, .folha-de-rosto, .creditos, .dedicatoria, .introducao, .como-usar, .sumario { page: preliminar; break-before: page; }
 .falsa-folha-de-rosto { page: abertura; padding-top: 2.4in; }
 .falsa-folha-de-rosto p { text-align: center; text-indent: 0; font-size: 15pt; font-style: italic; }
 .folha-de-rosto { page: abertura; break-before: right; padding-top: 1.7in; text-align: center; }
@@ -74,6 +74,13 @@ a { color: inherit; text-decoration: none; }
 .folha-de-rosto .autor { text-align: center; text-indent: 0; font: 600 9pt "Josefin Sans"; letter-spacing: .28em; text-transform: uppercase; }
 .creditos { page: abertura; padding-top: 3.6in; font-size: 8.4pt; line-height: 1.4; color: var(--cinza); }
 .creditos p { text-indent: 0; text-align: left; margin-bottom: 7pt; hyphens: manual; }
+.dedicatoria { page: abertura; break-before: right; padding-top: 2.6in; }
+.dedicatoria p { text-align: center; text-indent: 0; font-style: italic; font-size: 11.5pt; hyphens: manual; }
+.introducao { break-before: right; }
+.introducao h2 { font: 600 8pt "Josefin Sans"; letter-spacing: .3em; text-transform: uppercase; margin: 0.5in 0 22pt; }
+.introducao p { margin-bottom: 0; }
+.introducao p:last-child { text-align: right; text-indent: 0; font-style: italic; margin-top: 8pt; break-inside: avoid; }
+.como-usar h3 { font: 600 7.6pt "Josefin Sans"; letter-spacing: .2em; text-transform: uppercase; text-align: left; margin: 14pt 0 6pt; }
 .como-usar { break-before: right; }
 .como-usar h2, .sumario h2 { font: 600 8pt "Josefin Sans"; letter-spacing: .3em; text-transform: uppercase; margin: 0.5in 0 22pt; }
 .como-usar ul { padding-left: 0; list-style: none; margin: 8pt 0; }
