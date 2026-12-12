@@ -32,3 +32,17 @@ para cada uma, `volume1-ia-<nome>-ebook.jpg` (1600 x 2560) e `volume1-ia-<nome>-
 da KDP; contracapa e lombada com a própria arte desfocada). Comparação: `volume1-opcoes-ia-frente.png`.
 Os pedidos feitos a cada ferramenta estão em `capa/arte-ia/PROMPTS.md`.
 
+
+## Capa escolhida para o volume 1: Águas tranquilas (12/12/2026)
+
+Escolha do autor: a opção 2 da ChatGPT, o lago calmo com névoa ao amanhecer.
+
+- Arte final: `arte-ia/chatgpt-2-aguas-alta.png` (1664 x 2496). O Gemini refez em alta resolução a imagem original da ChatGPT, mantendo a mesma composição.
+- A frente do impresso é levada a 300 dpi no script (a arte tem cerca de 285 dpi nativos na altura de 8,75 pol.).
+- Arquivos finais:
+  - `volume1-capa-final-ebook.jpg` (1600 x 2560, para o Kindle)
+  - `volume1-capa-final-impresso.pdf` (capa inteira 12,010 x 8,750 pol., lombada 0,760 pol., 304 páginas em papel creme, com sangria)
+  - `volume1-capa-final-impresso-previa.png` (prévia)
+- Para refazer: `python3 scripts/capa_ia.py --volume 1 --paginas 304 --artes chatgpt-2-aguas-alta` e renomear as saídas para `volume1-capa-final-*`.
+- Se o número de páginas mudar, refazer o impresso, porque a lombada muda.
+- Na KDP, declarar a capa como imagem gerada por IA.

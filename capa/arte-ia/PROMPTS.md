@@ -25,3 +25,9 @@ O Gemini recusou o primeiro pedido do banco quando citava o versículo; o pedido
   pedir de novo em resolução maior (ou ampliar) antes de enviar.
 - Na KDP, o conteúdo gerado por IA é declarado separadamente para o texto e para as imagens: estas
   artes entram na declaração de imagens.
+
+## Alta resolução da capa escolhida (Águas tranquilas)
+
+Gemini, com a imagem `chatgpt-2-aguas.png` enviada como referência:
+"Generate an image: upscale this painting to the highest resolution you can (4K if possible), vertical 2:3. Keep it exactly the same..."
+Resultado: `chatgpt-2-aguas-alta.png`, 1664 x 2496, fiel à original.

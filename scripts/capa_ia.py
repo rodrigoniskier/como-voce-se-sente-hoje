@@ -95,6 +95,8 @@ def frente(meta, volume, w, h, c_topo, c_base):
 def preparar_frente(arte, w_in, h_in, nome, aj=None):
     aj = aj or {}
     img = recorte(arte, w_in, h_in)
+    if img.height < h_in * 300:  # leva a frente a 300 dpi, o mínimo que a KDP recomenda
+        img = img.resize((round(w_in * 300), round(h_in * 300)), Image.LANCZOS)
     W, H = img.size
     ct = clara(img, (0, 0, W, int(H * 0.38)))
     cb = aj.get('base_clara', clara(img, (int(W * .2), int(H * 0.88), int(W * .8), H)))
