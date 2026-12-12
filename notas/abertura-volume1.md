@@ -20,3 +20,13 @@ Itens que dependem de você:
   (além do texto, que já está na declaração).
 - A arte escolhida precisa ser refeita em resolução maior para o impresso (300 dpi).
 
+
+## Fechamento do volume 1 (12/12/2026)
+
+- **Crédito da ARA: resolvido.** A política da SBB, como reproduzida na página de copyright do site Bíblia Online
+  (pesquisa.biblia.com.br/pt-BR/copyright), permite até 500 versículos por publicação sem autorização formal,
+  desde que não passe de 50% de um livro da Bíblia nem de 25% da publicação. O volume 1 usa 214 versículos.
+  O crédito atual (Copyright © SBB 1993, Todos os direitos reservados, Texto utilizado com autorização) é o que a página mostra.
+  Cada volume é uma publicação separada, então o limite vale para cada um.
+- **ISBN:** só o impresso precisa. A KDP dá um ISBN gratuito quando o autor cadastra o livro impresso na conta dele;
+  depois é só colocar o número em `livro/pt/livro.yml` e gerar o PDF de novo. O eBook do Kindle não precisa de ISBN.
