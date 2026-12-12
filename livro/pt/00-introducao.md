@@ -1,4 +1,4 @@
-“Como você se sente hoje?” Faço essa pergunta há anos, na sala de aula e nas conversas com irmãos. A resposta educada costuma ser “tudo bem”. A verdadeira, quando vem, quase sempre vem baixinho: ansioso, sozinho, cansado, com vergonha, com medo.
+“Como você se sente hoje?” Faço essa pergunta há anos, na sala de aula, nas conversas com irmãos e a mim mesmo no espelho. A resposta educada que ouço normalmente é “tudo bem”. A verdadeira, quando vem, quase sempre vem em tom de desabafo: ansioso, sozinho, cansado, com vergonha, com medo.
 
 Este livro nasceu para quem dá a segunda resposta.
 
