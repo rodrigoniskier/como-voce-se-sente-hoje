@@ -2,14 +2,12 @@
 
 ## Textos da ARA
 
-44 versículos, 30 passagens. Conferidos palavra por palavra com a ARA da Bíblia Online: 28 passagens idênticas.
+44 versículos, 30 passagens. Conferidos palavra por palavra com a ARA da Bíblia Online: 30 passagens idênticas (Eclesiastes 2.11 e 2.22-23 conferidos em 12/12/2026).
 
 Ajustes de pontuação (o livro termina com ponto, porque o recorte para no meio da frase da ARA):
 - Filipenses 3.8: na ARA a frase continua no versículo 9.
 - Marcos 2.27: na ARA termina com ponto e vírgula.
 - Colossenses 3.24: na ARA termina com ponto e vírgula.
-
-Não conferidos (a página da ARA não abriu): Eclesiastes 2.11 e 2.22-23. Conferir antes de publicar.
 
 ## Decisões
 

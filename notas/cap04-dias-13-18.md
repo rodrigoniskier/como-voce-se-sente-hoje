@@ -1,0 +1,22 @@
+# Capítulo 4 · Dias 13 a 18: pontos a conferir
+
+- Dia 13: "perante ele" (Is 53.2) lido como "diante do Senhor" (o Servo cresce sob o olhar de Deus); conferir se a leitura está adequada.
+- Dia 13: Isaías 11.1 (rebento do tronco de Jessé) ligado à imagem do "renovo" de 53.2; parafraseado sem aspas.
+- Dia 13: afirmação de que os Evangelhos não descrevem o rosto nem a altura de Jesus.
+- Dia 13: o texto não repete as ideias de Isaías 53.3 usadas no capítulo 2 (dia 8: rejeição, "homem de dores", esconder o rosto).
+- Dia 14: Filipenses escrita de uma prisão (o local não é afirmado); "marcas de açoite" apoiadas em 2 Coríntios 11.24-25 e Gálatas 6.17.
+- Dia 14: a palavra de Fp 3.21 traduzida por "humilhação" é da mesma família da usada em Fp 2.8 ("a si mesmo se humilhou"); conferir.
+- Dia 14: Filipos como colônia romana e o orgulho da cidadania romana (Atos 16.12, 21).
+- Dia 14: João 20.27 (Jesus mostra a Tomé as mãos e o lado) citado como sinal de que o corpo ressuscitado de Jesus manteve as marcas; não se afirma nada sobre as cicatrizes dos cristãos na ressurreição.
+- Dia 15: Êxodo 20.2 parafraseado sem aspas (Deus lembra que tirou o povo do Egito) para não somar versículo ao campo versiculos.
+- Dia 15: Romanos 7.7 (Paulo conheceu a cobiça pela lei) parafraseado sem aspas.
+- Dia 15: Breve Catecismo de Westminster (1647), pergunta 80, parafraseado sem aspas: o décimo mandamento exige pleno contentamento com a nossa condição e disposição reta e caridosa para com o próximo e tudo o que é dele; conferir a tradução usada pelo autor.
+- Dia 16: Tiago, irmão de Jesus, incrédulo antes da ressurreição (João 7.5), viu Jesus ressuscitado (1 Coríntios 15.7) e liderou em Jerusalém (Atos 15.13); atribuição da carta a esse Tiago é a tradicional.
+- Dia 16: sentido da palavra traduzida por "sentimento faccioso" (Tg 3.16): ambição egoísta, quem faz campanha por si e divide o grupo; conferir a formulação.
+- Dia 16: Tiago 1.5 e 3.17 parafraseados sem aspas; "coisas ruins" na pergunta do grupo repete palavras do próprio versículo do dia.
+- Dia 17: 2 Coríntios 10.10, 10.13-16, 10.18, 3.1 e 11.5 parafraseados sem aspas ("apóstolos extraordinários" em vez da forma da ARA, "os mais excelentes apóstolos").
+- Dia 17: leitura de "não ousamos" (10.12) como ironia de Paulo; comum entre comentaristas, conferir.
+- Dia 18: Lucas 18.9 e 18.14 parafraseados sem aspas.
+- Dia 18: a palavra de Lc 18.13 traduzida por "sê propício" é da mesma família da de Hebreus 2.17 ("fazer propiciação"); conferir.
+- Dia 18: "Os reformadores viram aqui o coração do evangelho" (justificação pela graça) é afirmação geral, sem citação de autor.
+- Dias 13 a 18: nenhum bloco de cuidado; a pergunta "Como você se sente hoje?" não foi usada nestes dias.
