@@ -1,7 +1,7 @@
 # Volume 1: arquivos para a KDP
 
 Gerados em 12/12/2026, com tudo que o autor confirmou: nome Rodrigo Niskier, dedicatória à Erika e à Sophia,
-introdução com o texto dele, biografia da contracapa com "Prof.", ano 2027 e aviso de uso de IA.
+introdução com o texto dele e os links das redes @eumesintohoje, biografia da contracapa com "Prof.", ano 2027 e aviso de uso de IA.
 
 | Arquivo | Para quê |
 |---|---|

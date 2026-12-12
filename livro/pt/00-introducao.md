@@ -10,5 +10,12 @@ Tudo aqui parte da Bíblia, lida no seu contexto e com Cristo no centro. Não pr
 
 Este é o primeiro de três volumes. Aqui caminhamos juntos contra a ansiedade, a solidão, o esgotamento e a comparação. Leia sozinho, com a família ou com um pequeno grupo de irmãos. E, se em algum dia faltar força até para ler, apenas ore a pergunta do título de volta para Deus. Ele sabe responder.
 
+Para caminhar com você também fora destas páginas, publico meditações curtas e gratuitas, no mesmo espírito deste livro, atualizadas diariamente. Procure por @eumesintohoje:
+
+- **YouTube:** youtube.com/@eumesintohoje
+- **Instagram:** instagram.com/eumesintohoje
+- **TikTok:** tiktok.com/@eumesintohoje
+- **Blog:** eumesintohoje.blogspot.com
+
 Com carinho,<br>
 Rodrigo Niskier
