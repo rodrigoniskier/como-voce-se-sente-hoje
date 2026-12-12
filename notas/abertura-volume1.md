@@ -12,3 +12,11 @@ Itens que dependem de você:
 6. **Crédito da ARA.** A página de direitos usa o crédito da SBB e diz "Texto utilizado com autorização". Confirme com a SBB o texto exato que ela pede e se o uso (214 versículos no volume 1) precisa de pedido formal. Se não houver autorização por escrito, troque essa frase.
 7. **Ano, edição e ISBN.** Estão entre colchetes em `livro/pt/livro.yml`. A KDP fornece um ISBN gratuito para o impresso.
 8. **Papel.** A capa foi calculada para papel creme. Em papel branco a lombada fica mais fina e a capa precisa ser gerada de novo.
+
+## Capas com arte de IA (12/12/2026)
+
+- Cinco opções com arte do ChatGPT e do Gemini estão em `capa/volume1-opcoes-ia-frente.png`.
+- Se a capa escolhida usar uma dessas artes, declarar na KDP que as imagens foram geradas por IA
+  (além do texto, que já está na declaração).
+- A arte escolhida precisa ser refeita em resolução maior para o impresso (300 dpi).
+

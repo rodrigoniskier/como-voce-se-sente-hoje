@@ -24,3 +24,11 @@ Comparação das três frentes: `volume1-opcoes-frente.png`.
 Se o número de páginas mudar, gere de novo: `python3 scripts/capa.py --volume 1 --paginas N` (acrescente `--papel branco` se escolher papel branco). Antes de enviar, confira com o gerador de modelo de capa da própria KDP.
 
 Na versão final, os fundos em degradê serão gerados em 300 dpi (as opções usam 200 dpi para a prévia).
+
+## Opções com arte de IA
+
+`python3 scripts/capa_ia.py --volume 1 --paginas 304` usa as artes de `capa/arte-ia/` (sem texto) e gera,
+para cada uma, `volume1-ia-<nome>-ebook.jpg` (1600 x 2560) e `volume1-ia-<nome>-impresso.pdf` (capa inteira
+da KDP; contracapa e lombada com a própria arte desfocada). Comparação: `volume1-opcoes-ia-frente.png`.
+Os pedidos feitos a cada ferramenta estão em `capa/arte-ia/PROMPTS.md`.
+
