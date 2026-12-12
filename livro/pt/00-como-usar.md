@@ -1,6 +1,6 @@
-Este livro tem 12 partes, e cada uma acompanha você por 30 dias contra uma dor que muita gente carrega em silêncio: ansiedade, solidão, cansaço, culpa, luto e outras. Você pode começar pela dor que mais aperta hoje. Não precisa seguir a ordem.
+Esta série tem três volumes, com quatro partes cada. Cada parte acompanha você por 30 dias contra uma dor que muita gente carrega em silêncio: ansiedade, solidão, cansaço, culpa, luto e outras. Você pode começar pela dor que mais aperta hoje. Não precisa seguir a ordem.
 
-Cada dia foi pensado para caber numa manhã ou numa noite, em uns quinze minutos:
+Cada dia cabe em duas páginas, lado a lado, e pode ser lido em uns dez minutos:
 
 - **O texto bíblico do dia.** Leia devagar, se possível em voz baixa. Quando a passagem é mais longa, indicamos o trecho completo para você ler na sua Bíblia.
 - **Meditação.** Primeiro o consolo. Depois, quando o texto pede, uma palavra de confronto, sempre em amor.

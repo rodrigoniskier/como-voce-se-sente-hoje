@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Monta o livro "Como você se sente hoje?" a partir dos arquivos Markdown.
 
+O livro sai em 3 volumes de 4 capítulos (lista "volumes" em livro.yml).
+
 Uso:
-    python3 scripts/construir.py                 # todos os capítulos listados em livro.yml
+    python3 scripts/construir.py --volume 1      # volume 1 (capítulos já escritos)
     python3 scripts/construir.py --cap 1         # só o capítulo 1
     python3 scripts/construir.py --cap 1 --amostra 5   # capítulo 1, só os 5 primeiros dias
     python3 scripts/construir.py --sem-ebook     # pula o EPUB
+
+Ao montar o PDF, o script avisa se algum dia passou de duas páginas.
 
 Saídas (em saida/):
     impresso/<nome>.pdf   PDF interior para a KDP (5,5 x 8,5 pol., sem sangria)
@@ -93,8 +97,12 @@ ORDEM = [("Meditação", "meditacao"), ("Oração", "oracao"),
          ("Para se aprofundar", "aprofundar")]
 
 
-def html_dia(dia: dict, semana_titulo: str) -> str:
-    partes = [f'<section class="dia" id="dia-{dia["dia"]:02d}">',
+def ancora_dia(cap: int, dia: int) -> str:
+    return f"c{cap:02d}-d{dia:02d}"
+
+
+def html_dia(dia: dict, semana_titulo: str, cap: int) -> str:
+    partes = [f'<section class="dia" id="{ancora_dia(cap, dia["dia"])}">',
               f'<p class="sobretitulo">{html.escape(semana_titulo)}</p>',
               f'<p class="numero-dia"><span>Dia</span> {dia["dia"]}</p>',
               f'<h2 class="titulo-dia">{html.escape(dia["titulo"])}</h2>',
@@ -110,9 +118,9 @@ def html_dia(dia: dict, semana_titulo: str) -> str:
     return "\n".join(partes)
 
 
-def html_anotacoes(semana: dict) -> str:
+def html_anotacoes(semana: dict, cap: int) -> str:
     return f"""
-<section class="anotacoes">
+<section class="anotacoes" id="c{cap:02d}-s{semana['numero']}-notas">
   <p class="sobretitulo">{html.escape(SEMANA_EXTENSO.get(semana['numero'], ''))} · {html.escape(semana['titulo'])}</p>
   <h2>Suas anotações</h2>
   <p class="pergunta">O que Deus me mostrou nestes dias?</p>
@@ -142,7 +150,7 @@ def html_capitulo(pasta: Path, amostra: int | None) -> tuple[str, list]:
         s = semanas[dia["semana"]]
         if dia["semana"] != atual:
             if atual is not None:
-                out.append(html_anotacoes(semanas[atual]))
+                out.append(html_anotacoes(semanas[atual], cap['numero']))
             atual = dia["semana"]
             out.append(f"""
 <section class="abertura-semana" id="semana-{cap['numero']:02d}-{s['numero']}">
@@ -152,10 +160,10 @@ def html_capitulo(pasta: Path, amostra: int | None) -> tuple[str, list]:
   <p class="sem-resumo">{html.escape(s['resumo'])}</p>
 </section>""")
             sumario.append(("semana", s))
-        out.append(html_dia(dia, f"{s['titulo']}"))
+        out.append(html_dia(dia, f"{s['titulo']}", cap['numero']))
         sumario.append(("dia", dia))
     if atual is not None:
-        out.append(html_anotacoes(semanas[atual]))
+        out.append(html_anotacoes(semanas[atual], cap['numero']))
     return "\n".join(out), [(cap, sumario)]
 
 
@@ -168,13 +176,13 @@ def html_sumario(itens) -> str:
             if tipo == "semana":
                 linhas.append(f'<li class="s-sem">{html.escape(x["titulo"])}</li>')
             else:
-                linhas.append(f'<li class="s-dia"><a href="#dia-{x["dia"]:02d}">'
+                linhas.append(f'<li class="s-dia"><a href="#{ancora_dia(cap["numero"], x["dia"])}">'
                               f'<span class="s-n">{x["dia"]}</span> {html.escape(x["titulo"])}'
                               f'<span class="s-ref"> · {html.escape(x["referencia"])}</span></a></li>')
     return f'<section class="sumario"><h2>Sumário</h2><ul>{"".join(linhas)}</ul></section>'
 
 
-def html_livro(lingua: str, caps: list[str], amostra: int | None) -> tuple[str, dict]:
+def html_livro(lingua: str, caps: list[str], amostra: int | None, volume: int | None = None) -> tuple[str, dict]:
     base = LIVRO / lingua
     meta = yaml.safe_load((base / "livro.yml").read_text(encoding="utf-8"))
     corpo, itens = [], []
@@ -190,11 +198,12 @@ def html_livro(lingua: str, caps: list[str], amostra: int | None) -> tuple[str, 
 <section class="folha-de-rosto">
   <h1>{t}</h1>
   <p class="subtitulo">{html.escape(meta['subtitulo'])}</p>
+  {f'<p class="volume">Volume {volume}</p>' if volume else ''}
   <div class="ornamento">❦</div>
   <p class="autor">{html.escape(meta['autor'])}</p>
 </section>
 <section class="creditos">
-  <p>{t}<br>{html.escape(meta['subtitulo'])}</p>
+  <p>{t}<br>{html.escape(meta['subtitulo'])}{f'<br>Volume {volume}' if volume else ''}</p>
   <p>Copyright © {html.escape(str(meta['ano']))} {html.escape(meta['autor'])}. Todos os direitos reservados.
   Nenhuma parte deste livro pode ser reproduzida sem autorização do autor, exceto em citações breves.</p>
   <p>{html.escape(v['credito'])}</p>
@@ -218,7 +227,34 @@ def gerar_pdf(doc: str, destino: Path):
     css = CSS(filename=str(LAYOUT / "impresso.css"), font_config=fc)
     pdf = HTML(string=doc, base_url=str(LAYOUT)).render(stylesheets=[css], font_config=fc)
     pdf.write_pdf(str(destino))
-    return len(pdf.pages)
+    return len(pdf.pages), paginas_por_dia(pdf)
+
+
+def paginas_por_dia(pdf) -> dict:
+    """Quantas páginas cada dia ocupa: da sua primeira página até a página antes da próxima seção."""
+    inicio = {}
+    for i, pag in enumerate(pdf.pages):
+        for ancora in pag.anchors:
+            if re.fullmatch(r"(c\d\d-d\d\d|c\d\d-s\d-notas|cap-\d\d|semana-\d\d-\d)", ancora):
+                inicio.setdefault(ancora, i)
+    ordem = sorted(inicio.items(), key=lambda x: x[1])
+    res = {}
+    for k, (anc, pag) in enumerate(ordem):
+        if not re.fullmatch(r"c\d\d-d\d\d", anc):
+            continue
+        fim = ordem[k + 1][1] if k + 1 < len(ordem) else len(pdf.pages)
+        # conta só páginas com texto (as páginas em branco antes da próxima seção não contam)
+        usadas = sum(1 for j in range(pag, fim) if pdf.pages[j]._page_box.descendants is not None and pagina_tem_texto(pdf.pages[j]))
+        res[anc] = usadas
+    return res
+
+
+def pagina_tem_texto(pag) -> bool:
+    def anda(caixa):
+        if getattr(caixa, "text", None) and caixa.text.strip():
+            return True
+        return any(anda(f) for f in getattr(caixa, "children", []) or [])
+    return anda(pag._page_box)
 
 
 def gerar_epub(doc: str, meta: dict, destino: Path, html_tmp: Path):
@@ -238,28 +274,47 @@ def gerar_epub(doc: str, meta: dict, destino: Path, html_tmp: Path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lingua", default="pt")
-    ap.add_argument("--cap", type=int, help="número do capítulo (padrão: todos)")
+    ap.add_argument("--volume", type=int, help="número do volume (padrão: 1)")
+    ap.add_argument("--cap", type=int, help="só este capítulo")
     ap.add_argument("--amostra", type=int, help="só os N primeiros dias de cada capítulo")
     ap.add_argument("--sem-ebook", action="store_true")
     ap.add_argument("--nome", help="nome do arquivo de saída, sem extensão")
     a = ap.parse_args()
 
     meta = yaml.safe_load((LIVRO / a.lingua / "livro.yml").read_text(encoding="utf-8"))
-    caps = meta["capitulos"]
+    base = LIVRO / a.lingua
+    volume = None
     if a.cap:
-        caps = [c for c in caps if c.startswith(f"cap{a.cap:02d}")]
+        todos = [c for v in meta["volumes"] for c in v["capitulos"]]
+        caps = [c for c in todos if c.startswith(f"cap{a.cap:02d}")]
         if not caps:
             sys.exit(f"capítulo {a.cap} não está em livro.yml")
-    nome = a.nome or (f"{a.lingua}-" + ("-".join(caps) if a.cap else "livro-completo")
+        volume = next(v["numero"] for v in meta["volumes"] if caps[0] in v["capitulos"])
+    else:
+        volume = a.volume or 1
+        caps = next(v["capitulos"] for v in meta["volumes"] if v["numero"] == volume)
+    faltam = [c for c in caps if not (base / c / "capitulo.yml").exists()]
+    if faltam:
+        print("ainda não escritos (pulados):", ", ".join(faltam))
+    caps = [c for c in caps if c not in faltam]
+    if not caps:
+        sys.exit("nenhum capítulo escrito para montar")
+    nome = a.nome or (f"{a.lingua}-volume{volume}" + ("-" + "-".join(caps) if a.cap else "")
                       + (f"-amostra{a.amostra}" if a.amostra else ""))
 
-    doc, meta = html_livro(a.lingua, caps, a.amostra)
+    doc, meta = html_livro(a.lingua, caps, a.amostra, volume)
     for sub in ("impresso", "ebook", "html"):
         (SAIDA / sub).mkdir(parents=True, exist_ok=True)
     html_tmp = SAIDA / "html" / f"{nome}.html"
     html_tmp.write_text(doc, encoding="utf-8")
-    paginas = gerar_pdf(doc, SAIDA / "impresso" / f"{nome}.pdf")
+    paginas, por_dia = gerar_pdf(doc, SAIDA / "impresso" / f"{nome}.pdf")
     print(f"PDF: saida/impresso/{nome}.pdf ({paginas} páginas)")
+    longos = {k: v for k, v in por_dia.items() if v > 2}
+    if por_dia:
+        print(f"Dias: {len(por_dia)}; páginas por dia: " + ", ".join(
+            f"{n} dia(s) com {p}" for p, n in sorted(__import__('collections').Counter(por_dia.values()).items())))
+    for k, v in longos.items():
+        print(f"AVISO: o dia {k} ocupa {v} páginas (o limite é 2)")
     if not a.sem_ebook:
         gerar_epub(doc, meta, SAIDA / "ebook" / f"{nome}.epub", html_tmp)
         print(f"EPUB: saida/ebook/{nome}.epub")

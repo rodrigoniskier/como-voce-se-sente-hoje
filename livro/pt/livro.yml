@@ -12,5 +12,12 @@ versao_biblica:
   nome: "Almeida Revista e Atualizada, 2ª edição"
   credito: "Texto bíblico da Almeida Revista e Atualizada, 2ª edição (ARA). Copyright © Sociedade Bíblica do Brasil, 1993. Todos os direitos reservados. Texto utilizado com autorização."
   limite_sem_pedido: 500   # versículos; a confirmar com a SBB
-capitulos:
-  - cap01-ansiedade
+# Três volumes de quatro capítulos (decisão do autor).
+# Capítulos ainda não escritos ficam listados e são pulados na montagem.
+volumes:
+  - numero: 1
+    capitulos: [cap01-ansiedade, cap02-solidao, cap03-esgotamento, cap04-comparacao]
+  - numero: 2
+    capitulos: [cap05-culpa, cap06-medo-do-futuro, cap07-vazio-de-sentido, cap08-luto]
+  - numero: 3
+    capitulos: [cap09-raiva, cap10-distracao-digital, cap11-rejeicao, cap12-desconfianca-da-igreja]

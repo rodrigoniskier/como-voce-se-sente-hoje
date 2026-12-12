@@ -31,3 +31,9 @@ Pontos que pedem decisão do autor:
 3. **Dia 30:** o título ficou "Ele faz novas todas as coisas", no presente, como no texto da ARA.
 4. **Apresentações repetidas:** Agostinho, Lutero e o Catecismo de Heidelberg são apresentados mais de uma vez ao longo do capítulo; na revisão final, manter a apresentação completa só na primeira vez.
 5. **Pronomes de Deus:** o modelo usa maiúscula na oração (Tu, Ele, dEle) e minúscula dentro dos textos da ARA, que seguem a versão.
+
+## Dias curtos (12/12/2026)
+
+- O autor pediu dias mais curtos e a série em 3 volumes. Os 30 dias foram reescritos com 366 a 400 palavras cada (sem contar o texto bíblico) e cada um ocupa exatamente duas páginas no impresso, lado a lado.
+- Os textos bíblicos (campo `texto`) não mudaram; a conferência com a ARA acima continua valendo.
+- Ao encurtar, várias citações de autores (Lutero, Spurgeon, Agostinho, Lloyd-Jones etc.) saíram ou viraram paráfrase. As notas por dias (`cap01-diasNN-NN.md`) guardam as fontes da versão longa, caso o autor queira trazer alguma de volta.
