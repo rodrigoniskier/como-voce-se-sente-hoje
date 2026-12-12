@@ -1,0 +1,18 @@
+/* eBook: estilo simples, que respeita as preferências do leitor (Kindle, Apple Books etc.) */
+body { font-family: "EB Garamond", serif; line-height: 1.5; }
+p { margin: 0 0 .6em; text-indent: 0; }
+h1, h2, h3 { text-align: center; font-weight: normal; }
+h3 { font-size: .8em; letter-spacing: .2em; text-transform: uppercase; margin-top: 1.6em; }
+.nome-divino { font-variant: small-caps; }
+.sobretitulo, .numero-dia { text-align: center; font-size: .8em; letter-spacing: .15em; text-transform: uppercase; color: #666; }
+.texto-do-dia { margin: 1em 0; padding: .8em 1em; background: #f2f1ed; border-radius: 4px; }
+.texto-do-dia .referencia { text-align: right; font-size: .8em; text-transform: uppercase; letter-spacing: .1em; }
+.texto-do-dia .omissao { text-align: center; }
+.leia-tambem { font-style: italic; font-size: .9em; }
+.oracao p { font-style: italic; border-left: 2px solid #ccc; padding-left: .8em; }
+aside.cuidado { border: 1px solid #ccc; padding: .6em .9em; margin: 1em 0; font-size: .92em; }
+.rotulo-cuidado { font-size: .75em; letter-spacing: .15em; text-transform: uppercase; }
+.grupo { background: #f2f1ed; padding: .6em 1em; }
+.aprofundar { border-top: 1px solid #ccc; margin-top: 1.5em; font-size: .94em; }
+.linhas { display: none; }
+.anotacoes { display: none; }

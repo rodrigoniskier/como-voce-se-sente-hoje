@@ -1,0 +1,185 @@
+/* ==========================================================================
+   Como você se sente hoje? · layout do livro impresso (KDP)
+   Formato: 5,5 x 8,5 pol. (13,97 x 21,59 cm), miolo preto e branco, sem sangria.
+   Margens bem acima do mínimo da KDP (interna 0,5 pol. para 151 a 300 páginas;
+   externa 0,25 pol.), para o leitor poder escrever e segurar o livro com conforto.
+   ========================================================================== */
+
+@font-face { font-family: "EB Garamond"; src: url(fontes/EBGaramond-400.ttf); font-weight: 400; }
+@font-face { font-family: "EB Garamond"; src: url(fontes/EBGaramond-500.ttf); font-weight: 500; }
+@font-face { font-family: "EB Garamond"; src: url(fontes/EBGaramond-600.ttf); font-weight: 600; }
+@font-face { font-family: "EB Garamond"; src: url(fontes/EBGaramond-700.ttf); font-weight: 700; }
+@font-face { font-family: "EB Garamond"; src: url(fontes/EBGaramond-Italic-400.ttf); font-weight: 400; font-style: italic; }
+@font-face { font-family: "EB Garamond"; src: url(fontes/EBGaramond-Italic-600.ttf); font-weight: 600; font-style: italic; }
+@font-face { font-family: "Josefin Sans"; src: url(fontes/JosefinSans-400.ttf); font-weight: 400; }
+@font-face { font-family: "Josefin Sans"; src: url(fontes/JosefinSans-600.ttf); font-weight: 600; }
+@font-face { font-family: "Josefin Sans"; src: url(fontes/JosefinSans-700.ttf); font-weight: 700; }
+
+:root {
+  --tinta: #1d1d1b;
+  --cinza: #5f5f5b;
+  --cinza-claro: #9a9a94;
+  --fundo: #efeeea;          /* cerca de 7% de cinza: aparece bem no miolo P&B */
+  --linha: #b9b8b2;
+}
+
+/* ---------------------------------------------------------------- páginas */
+
+@page {
+  size: 5.5in 8.5in;
+  margin: 0.72in 0.62in 0.78in 0.82in;
+  @bottom-center { content: none; }
+}
+@page :left {
+  margin-left: 0.62in; margin-right: 0.82in;          /* interna à direita */
+  @top-left { content: string(livro); font: 600 6.6pt "Josefin Sans"; letter-spacing: .2em;
+              text-transform: uppercase; color: var(--cinza-claro); vertical-align: bottom; padding-bottom: 6pt; }
+  @bottom-left { content: counter(page); font: 400 9pt "EB Garamond"; color: var(--cinza); }
+}
+@page :right {
+  @top-right { content: string(dia-titulo); font: 600 6.6pt "Josefin Sans"; letter-spacing: .2em;
+               text-transform: uppercase; color: var(--cinza-claro); vertical-align: bottom; padding-bottom: 6pt; }
+  @bottom-right { content: counter(page); font: 400 9pt "EB Garamond"; color: var(--cinza); }
+}
+@page :blank { @top-left { content: none; } @top-right { content: none; }
+               @bottom-left { content: none; } @bottom-right { content: none; } }
+@page abertura { @top-left { content: none; } @top-right { content: none; }
+                 @bottom-left { content: none; } @bottom-right { content: none; } }
+@page :nth(1 of dia) { @top-left { content: none; } @top-right { content: none; } }
+@page preliminar { @top-left { content: none; } @top-right { content: none; } }
+
+/* ---------------------------------------------------------------- base */
+
+html { font-family: "EB Garamond", serif; font-size: 11.4pt; line-height: 1.45; color: var(--tinta);
+       font-variant-numeric: oldstyle-nums; }
+.livro { string-set: livro "Como você se sente hoje?"; }
+p { margin: 0; text-align: justify; hyphens: auto; orphans: 2; widows: 2; text-indent: 1.2em; }
+h1, h2, h3 { hyphens: manual; text-align: center; font-weight: 500; page-break-after: avoid; break-after: avoid; }
+h3 + p, h2 + p, .secao > p:first-of-type, blockquote p, li p, aside p { text-indent: 0; }
+strong { font-weight: 600; }
+em { font-style: italic; }
+.nome-divino { font-variant: small-caps; letter-spacing: .03em; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------------------------------------------------------------- páginas iniciais */
+
+.falsa-folha-de-rosto, .folha-de-rosto, .creditos, .como-usar, .sumario { page: preliminar; break-before: page; }
+.falsa-folha-de-rosto { page: abertura; padding-top: 2.4in; }
+.falsa-folha-de-rosto p { text-align: center; text-indent: 0; font-size: 15pt; font-style: italic; }
+.folha-de-rosto { page: abertura; break-before: right; padding-top: 1.7in; text-align: center; }
+.folha-de-rosto h1 { font-size: 27pt; line-height: 1.1; font-weight: 500; margin: 0 0 12pt; }
+.folha-de-rosto .subtitulo { text-align: center; text-indent: 0; font-style: italic; font-size: 12.5pt; color: var(--cinza); }
+.folha-de-rosto .ornamento { margin: 30pt 0; font-size: 16pt; color: var(--cinza-claro); }
+.folha-de-rosto .autor { text-align: center; text-indent: 0; font: 600 9pt "Josefin Sans"; letter-spacing: .28em; text-transform: uppercase; }
+.creditos { page: abertura; padding-top: 3.6in; font-size: 8.4pt; line-height: 1.4; color: var(--cinza); }
+.creditos p { text-indent: 0; text-align: left; margin-bottom: 7pt; hyphens: manual; }
+.como-usar { break-before: right; }
+.como-usar h2, .sumario h2 { font: 600 8pt "Josefin Sans"; letter-spacing: .3em; text-transform: uppercase; margin: 0.5in 0 22pt; }
+.como-usar ul { padding-left: 0; list-style: none; margin: 8pt 0; }
+.como-usar li { margin: 0 0 6pt; padding-left: 1em; text-indent: -1em; }
+.como-usar li::before { content: "❧ "; color: var(--cinza-claro); }
+.como-usar p + p { margin-top: 0; }
+
+.sumario { break-before: right; }
+.sumario ul { list-style: none; padding: 0; margin: 0; font-size: 10pt; line-height: 1.35; }
+.sumario li { margin: 0; }
+.sumario .s-cap { font: 600 7.6pt "Josefin Sans"; letter-spacing: .18em; text-transform: uppercase; margin: 12pt 0 6pt; }
+.sumario .s-sem { font-style: italic; color: var(--cinza); margin: 9pt 0 2pt; }
+.sumario .s-dia a::after { content: leader(" ·") target-counter(attr(href), page); color: var(--cinza); }
+.sumario .s-n { display: inline-block; width: 1.6em; color: var(--cinza); }
+.sumario .s-ref { color: var(--cinza-claro); font-size: 8.6pt; }
+.sumario .s-cap a::after { content: none; }
+
+/* ---------------------------------------------------------------- abertura do capítulo */
+
+.abertura-capitulo { page: abertura; break-before: right; padding-top: 2.1in; text-align: center;
+                     string-set: dia-titulo content(text); }
+.cap-numero { text-align: center; text-indent: 0; font: 600 8pt "Josefin Sans"; letter-spacing: .35em; text-transform: uppercase; color: var(--cinza); }
+.cap-ornamento { font-size: 18pt; color: var(--cinza-claro); margin: 18pt 0 14pt; }
+.cap-titulo { font-size: 26pt; line-height: 1.15; font-weight: 500; margin: 0; }
+.cap-titulo { string-set: dia-titulo content(text); }
+.intro-capitulo { break-before: page; padding-top: 0.35in; }
+.intro-capitulo p:first-child { text-indent: 0; }
+
+/* ---------------------------------------------------------------- abertura da semana */
+
+.abertura-semana { page: abertura; break-before: right; padding: 2.3in 0.25in 0; text-align: center; }
+.sem-rotulo { text-align: center; text-indent: 0; font: 600 7.6pt "Josefin Sans"; letter-spacing: .32em; text-transform: uppercase; color: var(--cinza); }
+.sem-titulo { font-size: 22pt; line-height: 1.15; margin: 12pt 0 6pt; font-style: italic; font-weight: 400; }
+.sem-dias { text-align: center; text-indent: 0; color: var(--cinza-claro); font-size: 10pt; margin-bottom: 26pt; }
+.sem-dias::after { content: "~"; display: block; margin-top: 18pt; font-size: 14pt; color: var(--cinza-claro); }
+.sem-resumo { text-align: center; text-indent: 0; hyphens: manual; font-size: 11pt; line-height: 1.55; color: var(--cinza); }
+
+/* ---------------------------------------------------------------- o dia */
+
+.dia { break-before: page; page: dia; }
+.sobretitulo { text-align: center; text-indent: 0; font: 600 6.8pt "Josefin Sans"; letter-spacing: .26em;
+               text-transform: uppercase; color: var(--cinza-claro); margin-top: 4pt; }
+.numero-dia { text-align: center; text-indent: 0; font-size: 34pt; line-height: 1; font-weight: 400;
+              color: var(--cinza-claro); margin: 8pt 0 2pt; font-variant-numeric: lining-nums; }
+.numero-dia span { display: block; font: 600 7pt "Josefin Sans"; letter-spacing: .4em; text-transform: uppercase; margin-bottom: 2pt; }
+.titulo-dia { font-size: 19pt; line-height: 1.15; font-weight: 500; margin: 2pt 0.15in 14pt;
+              string-set: dia-titulo content(text); }
+
+.texto-do-dia { background: var(--fundo); margin: 0 0 6pt; padding: 11pt 14pt 9pt; border-radius: 3pt;
+                font-size: 11pt; line-height: 1.45; page-break-inside: avoid; break-inside: avoid; }
+.texto-do-dia p { text-align: left; hyphens: manual; }
+.texto-do-dia .omissao { text-align: center; color: var(--cinza-claro); margin: 2pt 0; letter-spacing: .3em; }
+.texto-do-dia .referencia { text-align: right; margin-top: 6pt; font: 600 7.4pt "Josefin Sans";
+                            letter-spacing: .14em; text-transform: uppercase; color: var(--cinza); }
+.texto-do-dia .versao { color: var(--cinza-claro); font-weight: 400; }
+.leia-tambem { text-indent: 0; font-style: italic; font-size: 9.6pt; color: var(--cinza); text-align: left; hyphens: manual; margin: 0 2pt 4pt; }
+
+/* títulos das seções: versalete espaçado com fio */
+.secao { margin-top: 15pt; }
+.secao h3 { font: 600 7.4pt "Josefin Sans"; letter-spacing: .3em; text-transform: uppercase; color: var(--cinza);
+            margin: 0 0 9pt; text-align: center; }
+.secao h3::before, .secao h3::after { content: ""; display: inline-block; width: 0.42in; border-top: 0.5pt solid var(--linha);
+            vertical-align: middle; margin: 0 9pt 2pt; }
+
+/* meditação: capitular na primeira letra */
+.capitular { float: left; font-size: 3.05em; line-height: 1; height: 0.95em; margin: 1.5pt 4pt 0 0; font-weight: 500; }
+p.com-capitular { text-indent: 0; }
+
+/* oração: itálico, recuo e fio à esquerda */
+.oracao p { font-style: italic; text-indent: 0; margin-bottom: 5pt; padding-left: 12pt; border-left: 1pt solid var(--linha); }
+.oracao p em { font-style: normal; color: var(--cinza); }
+
+/* prática: passos com números em círculo */
+.pratica > p { text-indent: 0; margin-bottom: 6pt; }
+.pratica ol { list-style: none; counter-reset: passo; padding: 0; margin: 4pt 0 0; }
+.pratica li { counter-increment: passo; position: relative; padding-left: 24pt; margin-bottom: 6pt; text-align: justify; hyphens: auto; }
+.pratica li::before { content: counter(passo); position: absolute; left: 0; top: 1pt; width: 14pt; height: 14pt;
+                      border: 0.8pt solid var(--tinta); border-radius: 50%; text-align: center;
+                      font: 600 7.6pt/14pt "Josefin Sans"; }
+.pratica ul { padding-left: 14pt; }
+.pratica ul li::before { content: none; }
+.pratica ul li { padding-left: 0; }
+
+/* um cuidado */
+aside.cuidado { margin: 10pt 0 2pt; padding: 8pt 12pt; border: 0.6pt solid var(--linha); border-radius: 3pt;
+                font-size: 9.8pt; line-height: 1.4; break-inside: avoid; }
+aside.cuidado .rotulo-cuidado { font: 600 6.8pt "Josefin Sans"; letter-spacing: .24em; text-transform: uppercase;
+                                color: var(--cinza); margin-bottom: 3pt; }
+aside.cuidado p { text-align: left; hyphens: manual; }
+
+/* pequeno grupo: caixa com fundo */
+.grupo { background: var(--fundo); padding: 10pt 13pt 8pt; border-radius: 3pt; break-inside: avoid; }
+.grupo h3 { margin-bottom: 6pt; }
+.grupo h3::before, .grupo h3::after { content: none; }
+.grupo p { text-indent: 0; margin-bottom: 5pt; }
+.grupo p:last-child { margin-bottom: 0; font-style: italic; color: var(--cinza); }
+
+/* para se aprofundar: corpo menor, fio no alto */
+.aprofundar { margin-top: 18pt; padding-top: 10pt; border-top: 0.5pt solid var(--linha); font-size: 10pt; line-height: 1.42; }
+.aprofundar h3::before, .aprofundar h3::after { content: none; }
+.aprofundar > p:first-of-type { font-style: italic; color: var(--cinza); text-align: center; hyphens: manual; margin-bottom: 7pt; padding: 0 0.2in; }
+.aprofundar p { text-indent: 0; margin-bottom: 6pt; }
+.aprofundar p strong:first-child { font-weight: 600; font-variant: small-caps; letter-spacing: .02em; }
+
+/* ---------------------------------------------------------------- anotações da semana */
+
+.anotacoes { break-before: page; }
+.anotacoes h2 { string-set: dia-titulo content(text); font-size: 18pt; font-style: italic; font-weight: 400; margin: 6pt 0 16pt; }
+.anotacoes .pergunta { text-indent: 0; font-style: italic; color: var(--cinza); margin: 10pt 0 2pt; }
+.linhas div { height: 25pt; border-bottom: 0.5pt solid var(--linha); }

@@ -1,0 +1,16 @@
+# Dados gerais da edição em português
+titulo: "Como você se sente hoje?"
+subtitulo: "Meditações diárias para dias difíceis"
+autor: "Rodrigo Niskier"
+idioma: pt-BR
+edicao: "1ª edição"
+ano: "[ano da publicação]"
+isbn_impresso: "[ISBN do impresso, fornecido pela KDP]"
+isbn_ebook: "[se houver]"
+versao_biblica:
+  sigla: ARA
+  nome: "Almeida Revista e Atualizada, 2ª edição"
+  credito: "Texto bíblico da Almeida Revista e Atualizada, 2ª edição (ARA). Copyright © Sociedade Bíblica do Brasil, 1993. Todos os direitos reservados. Texto utilizado com autorização."
+  limite_sem_pedido: 500   # versículos; a confirmar com a SBB
+capitulos:
+  - cap01-ansiedade

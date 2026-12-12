@@ -1,0 +1,24 @@
+numero: 1
+dor: "ansiedade"
+titulo: "30 dias contra a ansiedade"
+semanas:
+  - numero: 1
+    titulo: "Deus cuida de você"
+    dias: "Dias 1 a 7"
+    resumo: "Antes de qualquer conselho, um fato: Deus vê você, está perto e cuida de você. Nesta semana, o convite é só um: leve tudo a Ele."
+  - numero: 2
+    titulo: "O que a ansiedade revela no coração"
+    dias: "Dias 8 a 14"
+    resumo: "A ansiedade também mostra onde temos posto a nossa confiança: no controle, nos bens, no próprio entendimento. Deus nos confronta, mas confronta como Pai, para nos trazer de volta."
+  - numero: 3
+    titulo: "A providência de Deus"
+    dias: "Dias 15 a 21"
+    resumo: "Deus governa todas as coisas, as grandes e as pequenas, para o bem dos seus filhos. Isso não promete que tudo sairá do nosso jeito. Promete que nada sairá das mãos dEle."
+  - numero: 4
+    titulo: "A prática"
+    dias: "Dias 22 a 28"
+    resumo: "Confiar em Deus também se aprende com hábitos: o que pensamos, como dormimos, como trabalhamos e descansamos, como oramos e agradecemos."
+  - numero: 5
+    titulo: "A esperança final"
+    dias: "Dias 29 e 30"
+    resumo: "A última palavra não é da ansiedade. Cristo está preparando um lugar, e Deus vai enxugar toda lágrima."
